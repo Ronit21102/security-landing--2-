@@ -1,9 +1,17 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Star, Quote, ChevronLeft, ChevronRight, Award, Users, Shield } from "lucide-react"
+import { useState, useEffect } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Star,
+  Quote,
+  ChevronLeft,
+  ChevronRight,
+  Award,
+  Users,
+  Shield,
+} from "lucide-react";
 
 const testimonials = [
   {
@@ -11,7 +19,7 @@ const testimonials = [
     position: "Security Manager, Tech Corp",
     company: "Leading IT Company",
     content:
-      "Dynamic Services has been our trusted security partner for over 5 years. Their professional approach and reliable service have exceeded our expectations consistently.",
+      "BHOOMI Services has been our trusted security partner for over 5 years. Their professional approach and reliable service have exceeded our expectations consistently.",
     rating: 5,
     image: "/professional-indian-man.png",
   },
@@ -42,31 +50,33 @@ const testimonials = [
     rating: 5,
     image: "/professional-indian-businessman.png",
   },
-]
+];
 
 export function TestimonialsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   useEffect(() => {
-    if (!isAutoPlaying) return
+    if (!isAutoPlaying) return;
 
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length)
-    }, 5000)
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
 
-    return () => clearInterval(interval)
-  }, [isAutoPlaying])
+    return () => clearInterval(interval);
+  }, [isAutoPlaying]);
 
   const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length)
-    setIsAutoPlaying(false)
-  }
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    setIsAutoPlaying(false);
+  };
 
   const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-    setIsAutoPlaying(false)
-  }
+    setCurrentIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
+    );
+    setIsAutoPlaying(false);
+  };
 
   return (
     <section className="py-32 relative overflow-hidden bg-gradient-to-br from-white via-blue-50/50 to-purple-50/30">
@@ -85,7 +95,8 @@ export function TestimonialsSection() {
             What Our Clients Say
           </h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            Trusted by government agencies, corporations, and businesses across India for over two decades
+            Trusted by government agencies, corporations, and businesses across
+            India for over two decades
           </p>
 
           <div className="flex justify-center items-center gap-12 mt-12">
@@ -150,7 +161,9 @@ export function TestimonialsSection() {
                                   style={{ animationDelay: `${i * 100}ms` }}
                                 />
                               ))}
-                              <span className="ml-3 text-sm text-gray-500 font-medium">({testimonial.rating}.0)</span>
+                              <span className="ml-3 text-sm text-gray-500 font-medium">
+                                ({testimonial.rating}.0)
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -165,9 +178,15 @@ export function TestimonialsSection() {
                             <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white"></div>
                           </div>
                           <div className="flex-1">
-                            <h4 className="text-xl font-bold text-gray-900 mb-1">{testimonial.name}</h4>
-                            <p className="text-blue-600 font-semibold mb-1">{testimonial.position}</p>
-                            <p className="text-gray-500 text-sm">{testimonial.company}</p>
+                            <h4 className="text-xl font-bold text-gray-900 mb-1">
+                              {testimonial.name}
+                            </h4>
+                            <p className="text-blue-600 font-semibold mb-1">
+                              {testimonial.position}
+                            </p>
+                            <p className="text-gray-500 text-sm">
+                              {testimonial.company}
+                            </p>
                           </div>
                           <div className="text-right">
                             <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
@@ -201,8 +220,8 @@ export function TestimonialsSection() {
               <button
                 key={index}
                 onClick={() => {
-                  setCurrentIndex(index)
-                  setIsAutoPlaying(false)
+                  setCurrentIndex(index);
+                  setIsAutoPlaying(false);
                 }}
                 className={`relative w-12 h-3 rounded-full transition-all duration-300 ${
                   index === currentIndex ? "bg-blue-600" : "bg-gray-300"
@@ -217,5 +236,5 @@ export function TestimonialsSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

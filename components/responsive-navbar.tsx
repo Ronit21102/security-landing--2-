@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Phone, Mail, Shield, Menu, ChevronDown } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
-import Link from "next/link"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Phone, Mail, Shield, Menu, ChevronDown } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import Link from "next/link";
 
 const navItems = [
   { name: "Home", href: "/", active: true },
@@ -61,11 +61,11 @@ const navItems = [
     ],
   },
   { name: "Contact", href: "#contact" },
-]
+];
 
 export function ResponsiveNavbar() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null)
+  const [isOpen, setIsOpen] = useState(false);
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
   return (
     <header className="bg-background shadow-sm border-b sticky top-0 z-50">
@@ -75,14 +75,16 @@ export function ResponsiveNavbar() {
           <div className="flex items-center space-x-6">
             <div className="flex items-center space-x-2 text-muted-foreground">
               <Phone className="w-4 h-4 text-blue-600" />
-              <span>+91-33-40087463</span>
+              <span>+91-6392883790</span>
             </div>
             <div className="flex items-center space-x-2 text-muted-foreground">
               <Mail className="w-4 h-4 text-blue-600" />
-              <span>enquiry@dssl.ind.in</span>
+              <span>bhoomi@gmail.com</span>
             </div>
           </div>
-          <div className="text-muted-foreground">Trusted Security Solutions Since 2001</div>
+          <div className="text-muted-foreground">
+            Trusted Security Solutions Since 2017
+          </div>
         </div>
 
         {/* Main Navigation */}
@@ -93,8 +95,10 @@ export function ResponsiveNavbar() {
               <Shield className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-foreground">DYNAMIC</h1>
-              <p className="text-sm text-muted-foreground hidden sm:block">SERVICES & SECURITY LTD.</p>
+              <h1 className="text-xl font-bold text-foreground">BHOOMI</h1>
+              <p className="text-sm text-muted-foreground hidden sm:block">
+                SERVICES & SECURITY LTD.
+              </p>
             </div>
           </Link>
 
@@ -136,7 +140,9 @@ export function ResponsiveNavbar() {
           <div className="flex items-center space-x-4">
             {/* Theme Toggle Button */}
             <ThemeToggle />
-            <Button className="hidden sm:flex bg-blue-600 hover:bg-blue-700 text-white">Get Quote</Button>
+            <Button className="hidden sm:flex bg-blue-600 hover:bg-blue-700 text-white">
+              Get Quote
+            </Button>
 
             {/* Mobile Menu Trigger */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -152,8 +158,10 @@ export function ResponsiveNavbar() {
                       <Shield className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <h2 className="font-bold text-foreground">DYNAMIC</h2>
-                      <p className="text-xs text-muted-foreground">SERVICES & SECURITY</p>
+                      <h2 className="font-bold text-foreground">BHOOMI</h2>
+                      <p className="text-xs text-muted-foreground">
+                        SERVICES & SECURITY
+                      </p>
                     </div>
                   </div>
                   {/* Theme Toggle in Mobile Menu */}
@@ -168,7 +176,9 @@ export function ResponsiveNavbar() {
                         href={item.href}
                         onClick={() => setIsOpen(false)}
                         className={`flex items-center justify-between py-3 px-4 rounded-lg transition-colors ${
-                          item.active ? "bg-accent text-blue-600 font-medium" : "text-muted-foreground hover:bg-accent"
+                          item.active
+                            ? "bg-accent text-blue-600 font-medium"
+                            : "text-muted-foreground hover:bg-accent"
                         }`}
                       >
                         <span>{item.name}</span>
@@ -197,13 +207,15 @@ export function ResponsiveNavbar() {
                 <div className="mt-8 pt-8 border-t space-y-4">
                   <div className="flex items-center space-x-3 text-sm text-muted-foreground">
                     <Phone className="w-4 h-4 text-blue-600" />
-                    <span>+91-33-40087463</span>
+                    <span>+91-6392883790</span>
                   </div>
                   <div className="flex items-center space-x-3 text-sm text-muted-foreground">
                     <Mail className="w-4 h-4 text-blue-600" />
-                    <span>enquiry@dssl.ind.in</span>
+                    <span>bhoomi@gmail.com</span>
                   </div>
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-4">Get Free Quote</Button>
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-4">
+                    Get Free Quote
+                  </Button>
                 </div>
               </SheetContent>
             </Sheet>
@@ -211,5 +223,5 @@ export function ResponsiveNavbar() {
         </div>
       </div>
     </header>
-  )
+  );
 }

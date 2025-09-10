@@ -9,9 +9,9 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "v0 App",
-  description: "Created with v0",
-  generator: "v0.app",
+  title: "BHOOMI pvt ltd",
+  description: "Created By Ronit Roushan",
+  generator: "ronit roushan",
 }
 
 export default function RootLayout({

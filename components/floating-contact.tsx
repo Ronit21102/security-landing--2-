@@ -1,12 +1,12 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -14,30 +14,30 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { MessageCircle, Send, Phone, Mail, MapPin } from "lucide-react"
+} from "@/components/ui/dialog";
+import { MessageCircle, Send, Phone, Mail, MapPin } from "lucide-react";
 
 export function FloatingContact() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     subject: "",
     message: "",
-  })
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log("Contact form submitted:", formData)
+    e.preventDefault();
+    console.log("Contact form submitted:", formData);
     // Handle form submission here
-    setIsOpen(false)
-    setFormData({ name: "", email: "", phone: "", subject: "", message: "" })
-  }
+    setIsOpen(false);
+    setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+  };
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   return (
     <>
@@ -55,28 +55,39 @@ export function FloatingContact() {
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Get in Touch</DialogTitle>
-              <DialogDescription>Send us a message and we'll get back to you as soon as possible.</DialogDescription>
+              <DialogDescription>
+                Send us a message and we'll get back to you as soon as possible.
+              </DialogDescription>
             </DialogHeader>
 
             <div className="bg-blue-600 dark:bg-blue-700 text-white rounded-lg p-4 mb-4">
-              <h4 className="font-semibold text-white mb-3">Contact Information</h4>
+              <h4 className="font-semibold text-white mb-3">
+                Contact Information
+              </h4>
               <div className="space-y-2 text-sm">
                 <div className="flex items-center space-x-2">
                   <Phone className="w-4 h-4 text-blue-200" />
-                  <a href="tel:+913340087463" className="text-white hover:text-blue-200 transition-colors">
-                    +91-33-40087463
+                  <a
+                    href="tel:+913340087463"
+                    className="text-white hover:text-blue-200 transition-colors"
+                  >
+                    +91-6392883790
                   </a>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Mail className="w-4 h-4 text-blue-200" />
-                  <a href="mailto:enquiry@dssl.ind.in" className="text-white hover:text-blue-200 transition-colors">
-                    enquiry@dssl.ind.in
+                  <a
+                    href="mailto:bhoomi@gmail.com"
+                    className="text-white hover:text-blue-200 transition-colors"
+                  >
+                    bhoomi@gmail.com
                   </a>
                 </div>
                 <div className="flex items-start space-x-2">
                   <MapPin className="w-4 h-4 text-blue-200 mt-0.5" />
                   <span className="text-white">
-                    123 Security Plaza, Salt Lake City, Kolkata - 700064, West Bengal, India
+                    123 Security Plaza, Salt Lake City, Kolkata - 700064, West
+                    Bengal, India
                   </span>
                 </div>
               </div>
@@ -133,7 +144,10 @@ export function FloatingContact() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700">
+              <Button
+                type="submit"
+                className="w-full bg-blue-600 hover:bg-blue-700"
+              >
                 <Send className="w-4 h-4 mr-2" />
                 Send Message
               </Button>
@@ -142,5 +156,5 @@ export function FloatingContact() {
         </Dialog>
       </div>
     </>
-  )
+  );
 }

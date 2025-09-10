@@ -1,16 +1,25 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Phone, Mail, ChevronLeft, ChevronRight, Shield, Users, Award, Clock } from "lucide-react"
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Phone,
+  Mail,
+  ChevronLeft,
+  ChevronRight,
+  Shield,
+  Users,
+  Award,
+  Clock,
+} from "lucide-react";
 
 const slides = [
   {
-    title: "DYNAMIC SERVICES AND SECURITY LTD.",
-    subtitle: "Professional Security Solutions Since 2001",
+    title: "BHOOMI SERVICES AND SECURITY LTD.",
+    subtitle: "Professional Security Solutions Since 2017",
     description:
-      "Our Group was founded in 2001 with intense focus on pioneering Security Guarding and Manpower Solutions.",
+      "Our Group was founded in 2017 with intense focus on pioneering Security Guarding and Manpower Solutions.",
     image: "/security-guards-in-uniform-professional-setting.jpg",
     cta: "Get Security Quote",
     stats: { years: "23+", clients: "500+", guards: "2000+" },
@@ -33,26 +42,26 @@ const slides = [
     cta: "Learn More",
     stats: { response: "< 5min", locations: "50+", uptime: "99.9%" },
   },
-]
+];
 
 export function HeroCarousel() {
-  const [currentSlide, setCurrentSlide] = useState(0)
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 6000) // Increased timer to 6 seconds for better readability
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 6000); // Increased timer to 6 seconds for better readability
 
-    return () => clearInterval(timer)
-  }, [])
+    return () => clearInterval(timer);
+  }, []);
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length)
-  }
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
-  }
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
 
   return (
     <section className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 dark:from-slate-950 dark:via-blue-950 dark:to-slate-900 text-white overflow-hidden min-h-[700px]">
@@ -65,7 +74,9 @@ export function HeroCarousel() {
         <div
           key={index}
           className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ${
-            index === currentSlide ? "opacity-30 dark:opacity-20 scale-105" : "opacity-0 scale-100"
+            index === currentSlide
+              ? "opacity-30 dark:opacity-20 scale-105"
+              : "opacity-0 scale-100"
           }`}
           style={{ backgroundImage: `url('${slide.image}')` }}
         />
@@ -75,8 +86,8 @@ export function HeroCarousel() {
       <div className="relative container mx-auto px-4 min-h-[700px] flex items-center">
         <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
           <div className="max-w-2xl">
-            <Badge className="mb-6 bg-gradient-to-r from-blue-500/30 to-yellow-500/30 dark:from-blue-400/40 dark:to-yellow-400/40 text-white border-blue-400/50 dark:border-blue-300/60 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
-              ✨ WELCOME TO DSSL
+            <Badge className="mb-6 bg-gradient-to-r from-blue-500/30 to-yellow-500/30 dark:from-blue-400/40 dark:to-yellow-400/40 text-black border-blue-400/50 dark:border-blue-300/60 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
+              ✨ WELCOME TO BSSL
             </Badge>
 
             <div className="transition-all duration-700 ease-out transform">
@@ -97,8 +108,10 @@ export function HeroCarousel() {
                   <Phone className="w-5 h-5 text-blue-300 dark:text-blue-200" />
                 </div>
                 <div>
-                  <p className="text-sm text-blue-200 dark:text-blue-100">Call us</p>
-                  <p className="font-semibold text-white">+91 33 40087463</p>
+                  <p className="text-sm text-blue-200 dark:text-blue-100">
+                    Call us
+                  </p>
+                  <p className="font-semibold text-white">+91 6392883790</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3 bg-white/10 dark:bg-white/15 backdrop-blur-sm rounded-lg px-4 py-3 border border-white/20 dark:border-white/30">
@@ -106,8 +119,10 @@ export function HeroCarousel() {
                   <Mail className="w-5 h-5 text-yellow-300 dark:text-yellow-200" />
                 </div>
                 <div>
-                  <p className="text-sm text-blue-200 dark:text-blue-100">Email us</p>
-                  <p className="font-semibold text-white">enquiry@dssl.ind.in</p>
+                  <p className="text-sm text-blue-200 dark:text-blue-100">
+                    Email us
+                  </p>
+                  <p className="font-semibold text-white">bhoomi@gmail.com</p>
                 </div>
               </div>
             </div>
@@ -132,35 +147,57 @@ export function HeroCarousel() {
           <div className="lg:justify-self-end">
             <div className="grid grid-cols-1 gap-6 max-w-sm">
               <div className="text-center">
-                <h3 className="text-2xl font-bold text-yellow-400 dark:text-yellow-300 mb-4">Our Impact</h3>
+                <h3 className="text-2xl font-bold text-yellow-400 dark:text-yellow-300 mb-4">
+                  Our Impact
+                </h3>
               </div>
 
-              {Object.entries(slides[currentSlide].stats).map(([key, value], index) => (
-                <div
-                  key={key}
-                  className="bg-black/40 dark:bg-black/60 backdrop-blur-md rounded-xl p-6 border border-white/30 dark:border-white/40 transform hover:scale-105 transition-all duration-300"
-                >
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-yellow-500 rounded-full flex items-center justify-center">
-                      {key === "years" && <Shield className="w-6 h-6 text-white" />}
-                      {key === "clients" && <Users className="w-6 h-6 text-white" />}
-                      {key === "guards" && <Award className="w-6 h-6 text-white" />}
-                      {key === "projects" && <Award className="w-6 h-6 text-white" />}
-                      {key === "coverage" && <Clock className="w-6 h-6 text-white" />}
-                      {key === "rating" && <Award className="w-6 h-6 text-white" />}
-                      {key === "response" && <Clock className="w-6 h-6 text-white" />}
-                      {key === "locations" && <Shield className="w-6 h-6 text-white" />}
-                      {key === "uptime" && <Shield className="w-6 h-6 text-white" />}
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-white">{value}</p>
-                      <p className="text-gray-200 dark:text-gray-100 capitalize">
-                        {key.replace(/([A-Z])/g, " $1").trim()}
-                      </p>
+              {Object.entries(slides[currentSlide].stats).map(
+                ([key, value], index) => (
+                  <div
+                    key={key}
+                    className="bg-black/40 dark:bg-black/60 backdrop-blur-md rounded-xl p-6 border border-white/30 dark:border-white/40 transform hover:scale-105 transition-all duration-300"
+                  >
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-yellow-500 rounded-full flex items-center justify-center">
+                        {key === "years" && (
+                          <Shield className="w-6 h-6 text-white" />
+                        )}
+                        {key === "clients" && (
+                          <Users className="w-6 h-6 text-white" />
+                        )}
+                        {key === "guards" && (
+                          <Award className="w-6 h-6 text-white" />
+                        )}
+                        {key === "projects" && (
+                          <Award className="w-6 h-6 text-white" />
+                        )}
+                        {key === "coverage" && (
+                          <Clock className="w-6 h-6 text-white" />
+                        )}
+                        {key === "rating" && (
+                          <Award className="w-6 h-6 text-white" />
+                        )}
+                        {key === "response" && (
+                          <Clock className="w-6 h-6 text-white" />
+                        )}
+                        {key === "locations" && (
+                          <Shield className="w-6 h-6 text-white" />
+                        )}
+                        {key === "uptime" && (
+                          <Shield className="w-6 h-6 text-white" />
+                        )}
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-white">{value}</p>
+                        <p className="text-gray-200 dark:text-gray-100 capitalize">
+                          {key.replace(/([A-Z])/g, " $1").trim()}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                )
+              )}
             </div>
           </div>
         </div>
@@ -197,5 +234,5 @@ export function HeroCarousel() {
       <div className="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-blue-400/20 to-yellow-400/10 rounded-full translate-y-32 translate-x-32 animate-pulse delay-1000"></div>
       <div className="absolute top-1/2 left-0 w-32 h-32 bg-gradient-to-r from-yellow-400/10 to-transparent rounded-full -translate-x-16 animate-pulse delay-500"></div>
     </section>
-  )
+  );
 }

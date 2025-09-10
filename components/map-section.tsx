@@ -1,30 +1,42 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
-import { MapPin, ExternalLink, Phone, Mail, Clock, Navigation, MessageCircle } from "lucide-react"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  MapPin,
+  ExternalLink,
+  Phone,
+  Mail,
+  Clock,
+  Navigation,
+  MessageCircle,
+} from "lucide-react";
 
 export function MapSection() {
-  const [activeTab, setActiveTab] = useState("contact")
+  const [activeTab, setActiveTab] = useState("contact");
   const officeLocation = {
-    address: "216, Dharmatala Road, Parganas North, Kolkata, West Bengal, India, 700048",
-    lat: 22.5726,
-    lng: 88.3639,
-    phone: "+91-33-40087463",
-    email: "enquiry@dssl.ind.in",
-  }
+    address: "5/815, VIKAS NAGAR LUCKNOW UP 226022 IN",
+    lat: 26.897808,
+    lng: 80.967329,
+    phone: "+91-6392883790",
+    email: "bhoomi@gmail.com",
+  };
 
   const openInGoogleMaps = () => {
-    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeLocation.address)}`
-    window.open(googleMapsUrl, "_blank")
-  }
+    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      officeLocation.address
+    )}`;
+    window.open(googleMapsUrl, "_blank");
+  };
 
   const openDirections = () => {
-    const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(officeLocation.address)}`
-    window.open(directionsUrl, "_blank")
-  }
+    const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+      officeLocation.address
+    )}`;
+    window.open(directionsUrl, "_blank");
+  };
 
   return (
     <section className="py-32 relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
@@ -42,7 +54,8 @@ export function MapSection() {
             Our Office Location
           </h2>
           <p className="text-blue-100 max-w-4xl mx-auto text-xl leading-relaxed">
-            Visit our headquarters in Kolkata or get in touch with us for any security and manpower solutions
+            Visit our headquarters in Kolkata or get in touch with us for any
+            security and manpower solutions
           </p>
         </div>
 
@@ -52,15 +65,10 @@ export function MapSection() {
             <div className="relative bg-white/10 backdrop-blur-xl rounded-3xl overflow-hidden shadow-2xl border border-white/20 group-hover:border-blue-400/50 transition-all duration-500">
               <div className="h-96 relative">
                 <iframe
-                  src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.1234567890123!2d88.3639!3d22.5726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDM0JzIxLjQiTiA4OMKwMjEnNTAuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin`}
+                  src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3389.6610762024966!2d80.96706347913594!3d26.89766240250174!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399957e85b4583a1%3A0xc42b5bc9a3e45d34!2s5%2C%20Sector-10%2C%20Sector%2011%2C%20Vikas%20Nagar%2C%20Lucknow%2C%20Uttar%20Pradesh%20226022!5e0!3m2!1sen!2sin!4v1757503833229!5m2!1sen!2sin`}
                   width="100%"
                   height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Dynamic Services and Security Office Location"
-                  className="rounded-3xl"
                 />
 
                 <div className="absolute top-6 right-6 flex flex-col gap-3">
@@ -93,7 +101,7 @@ export function MapSection() {
                 { id: "hours", label: "Business Hours", icon: Clock },
                 { id: "connect", label: "Connect", icon: MessageCircle },
               ].map((tab) => {
-                const Icon = tab.icon
+                const Icon = tab.icon;
                 return (
                   <button
                     key={tab.id}
@@ -107,7 +115,7 @@ export function MapSection() {
                     <Icon className="w-4 h-4" />
                     <span className="font-medium">{tab.label}</span>
                   </button>
-                )
+                );
               })}
             </div>
 
@@ -115,7 +123,9 @@ export function MapSection() {
             <div className="min-h-[400px]">
               {activeTab === "contact" && (
                 <div className="space-y-6 animate-in fade-in duration-500">
-                  <h3 className="text-3xl font-bold text-white mb-8">Contact Information</h3>
+                  <h3 className="text-3xl font-bold text-white mb-8">
+                    Contact Information
+                  </h3>
 
                   <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:border-blue-400/50 transition-all duration-300 group">
                     <CardContent className="p-6">
@@ -124,8 +134,12 @@ export function MapSection() {
                           <MapPin className="w-7 h-7 text-white" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-white mb-2 text-lg">Office Address</h4>
-                          <p className="text-blue-100 leading-relaxed">{officeLocation.address}</p>
+                          <h4 className="font-bold text-white mb-2 text-lg">
+                            Office Address
+                          </h4>
+                          <p className="text-blue-100 leading-relaxed">
+                            {officeLocation.address}
+                          </p>
                         </div>
                       </div>
                     </CardContent>
@@ -138,7 +152,9 @@ export function MapSection() {
                           <Phone className="w-7 h-7 text-white" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-white mb-2 text-lg">Phone Number</h4>
+                          <h4 className="font-bold text-white mb-2 text-lg">
+                            Phone Number
+                          </h4>
                           <a
                             href={`tel:${officeLocation.phone}`}
                             className="text-green-300 hover:text-green-200 font-medium text-lg transition-colors duration-300"
@@ -157,7 +173,9 @@ export function MapSection() {
                           <Mail className="w-7 h-7 text-white" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-white mb-2 text-lg">Email Address</h4>
+                          <h4 className="font-bold text-white mb-2 text-lg">
+                            Email Address
+                          </h4>
                           <a
                             href={`mailto:${officeLocation.email}`}
                             className="text-orange-300 hover:text-orange-200 font-medium text-lg transition-colors duration-300"
@@ -173,27 +191,39 @@ export function MapSection() {
 
               {activeTab === "hours" && (
                 <div className="animate-in fade-in duration-500">
-                  <h3 className="text-3xl font-bold text-white mb-8">Business Hours</h3>
+                  <h3 className="text-3xl font-bold text-white mb-8">
+                    Business Hours
+                  </h3>
                   <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
                     <CardContent className="p-8">
                       <div className="space-y-4">
                         {[
-                          { day: "Monday - Friday", hours: "9:00 AM - 6:00 PM", status: "open" },
-                          { day: "Saturday", hours: "9:00 AM - 2:00 PM", status: "limited" },
+                          {
+                            day: "Monday - Friday",
+                            hours: "9:00 AM - 6:00 PM",
+                            status: "open",
+                          },
+                          {
+                            day: "Saturday",
+                            hours: "9:00 AM - 2:00 PM",
+                            status: "limited",
+                          },
                           { day: "Sunday", hours: "Closed", status: "closed" },
                         ].map((schedule, index) => (
                           <div
                             key={index}
                             className="flex justify-between items-center py-3 border-b border-white/10 last:border-b-0"
                           >
-                            <span className="text-blue-100 font-medium">{schedule.day}:</span>
+                            <span className="text-blue-100 font-medium">
+                              {schedule.day}:
+                            </span>
                             <span
                               className={`font-bold ${
                                 schedule.status === "open"
                                   ? "text-green-300"
                                   : schedule.status === "limited"
-                                    ? "text-yellow-300"
-                                    : "text-red-300"
+                                  ? "text-yellow-300"
+                                  : "text-red-300"
                               }`}
                             >
                               {schedule.hours}
@@ -208,7 +238,9 @@ export function MapSection() {
 
               {activeTab === "connect" && (
                 <div className="animate-in fade-in duration-500">
-                  <h3 className="text-3xl font-bold text-white mb-8">Connect With Us</h3>
+                  <h3 className="text-3xl font-bold text-white mb-8">
+                    Connect With Us
+                  </h3>
                   <div className="grid grid-cols-2 gap-4">
                     <Button
                       onClick={openDirections}
@@ -219,14 +251,18 @@ export function MapSection() {
                     </Button>
                     <Button
                       className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white h-16 text-lg font-semibold rounded-xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
-                      onClick={() => window.open(`tel:${officeLocation.phone}`, "_self")}
+                      onClick={() =>
+                        window.open(`tel:${officeLocation.phone}`, "_self")
+                      }
                     >
                       <Phone className="w-5 h-5 mr-2" />
                       Call Now
                     </Button>
                     <Button
                       className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white h-16 text-lg font-semibold rounded-xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 col-span-2"
-                      onClick={() => window.open(`mailto:${officeLocation.email}`, "_self")}
+                      onClick={() =>
+                        window.open(`mailto:${officeLocation.email}`, "_self")
+                      }
                     >
                       <Mail className="w-5 h-5 mr-2" />
                       Send Email
@@ -239,5 +275,5 @@ export function MapSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
